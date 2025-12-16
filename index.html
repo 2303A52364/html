@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friends Chat</title>
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --chat-bg: #ffffff;
+      --text: #000000;
+      --primary: #4a90e2;
+    }
+
+    body.dark {
+      --bg: #121212;
+      --chat-bg: #1e1e1e;
+      --text: #ffffff;
+      --primary: #bb86fc;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 350px;
+      height: 500px;
+      background: var(--chat-bg);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .chat-header {
+      padding: 10px;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 6px;
+      background: #e0e0e0;
+      max-width: 80%;
+    }
+
+    body.dark .message {
+      background: #333;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      gap: 5px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .chat-input button {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 5px;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+    }
+
+    .emoji-box {
+      padding: 5px;
+      text-align: center;
+    }
+
+    .emoji-box span {
+      cursor: pointer;
+      font-size: 20px;
+      margin: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <span>Friends Chat 💬</span>
+      <button onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <div class="chat-messages" id="messages"></div>
+
+    <div class="emoji-box">
+      <span onclick="addEmoji('😀')">😀</span>
+      <span onclick="addEmoji('😂')">😂</span>
+      <span onclick="addEmoji('❤️')">❤️</span>
+      <span onclick="addEmoji('👍')">👍</span>
+      <span onclick="addEmoji('😎')">😎</span>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="input" placeholder="Type a message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = document.getElementById('messages');
+    const input = document.getElementById('input');
+
+    function sendMessage() {
+      if (input.value.trim() === '') return;
+      const div = document.createElement('div');
+      div.className = 'message';
+      div.textContent = input.value;
+      messages.appendChild(div);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addEmoji(emoji) {
+      input.value += emoji;
+      input.focus();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+  </script>
+</body>
+</html>
